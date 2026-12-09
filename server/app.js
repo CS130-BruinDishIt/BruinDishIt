@@ -25,8 +25,13 @@ app.use("/api/auth", authRoutes);
 await mongoose.connect(process.env.MONGODB_URI);
 console.log("Connected to MongoDB");
 
-await runUpdate();  // Keep it here in case server crashes and restarts
-console.log("Server startup menu update complete");
+// Don't run if no-update is provided in the command line arguments
+if (process.argv.includes("no-update")) {
+  console.log("Skipping initial menu update.");
+} else {
+  await runUpdate();  // Keep it here in case server crashes and restarts
+  console.log("Server startup menu update complete");
+}
 
 cron.schedule('0 4 * * *', async () => {
   await runUpdate();

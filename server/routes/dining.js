@@ -5,10 +5,11 @@ import Review from "../models/Review.js";
 import MenuItem from "../models/MenuItem.js";
 import DiningHall from "../models/DiningHall.js";
 import { requireAuth } from "../authentication/requireAuth.js";
-import { S3Client, PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
+import { PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
 import multer from "multer";
 import crypto from "crypto";
 import 'dotenv/config';
+import r2 from '../services/r2.js';
 
 const router = express.Router();
 
@@ -86,22 +87,6 @@ const mapReviewForDrawer = (review) => ({
 	dislikedBy: (review.dislikedBy || []).map((id) => String(id)),
 	imageUrl: review.imageUrl || null,
 	photos: review.imageUrl ? [review.imageUrl] : [],
-});
-
-// Upload images to Cloudflare R2
-const r2 = new S3Client({
-	region: "auto",
-	endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-	credentials: {
-		accessKeyId: process.env.R2_ACCESS_KEY_ID, // like a username for R2
-		secretAccessKey: process.env.R2_SECRET_ACCESS_KEY, // like a password for R2
-	},
-});
-
-// Configure multer to hold uploaded files in memory and limit file size to 5MB
-const upload = multer({
-	storage: multer.memoryStorage(),
-	limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
 });
 
 // Return the daily menus for a hall, optionally filtered by date.
@@ -603,6 +588,11 @@ router.get("/halls/:hallSlug", async (req, res, next) => {
 	}
 });
 
+// Configure multer to hold uploaded files in memory and limit file size to 5MB
+const upload = multer({
+	storage: multer.memoryStorage(),
+	limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+});
 router.post("/uploadImage", upload.single("image"), async (req, res, next) => {
 	try {
 		if (!req.file) {

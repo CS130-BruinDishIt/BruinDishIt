@@ -1,14 +1,6 @@
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
 import crypto from "crypto";
-
-const r2 = new S3Client({
-  region: "auto",
-  endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-  credentials: {
-    accessKeyId: process.env.R2_ACCESS_KEY_ID, // like a username for R2
-    secretAccessKey: process.env.R2_SECRET_ACCESS_KEY, // like a password for R2
-  },
-});
+import r2 from "../services/r2.js";
 
 
 export const uploadImage = async (req, res, next) => {

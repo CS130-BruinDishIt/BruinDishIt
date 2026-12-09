@@ -174,12 +174,12 @@ export async function getUserProfileAndReviews(userId) {
   return response.json();
 }
 
-export async function editProfilePic(profileImageURL) {
+export async function updateProfilePic(profileImageURL) {
   const body = JSON.stringify({ profileImageURL });
 
-  const response = await fetch(`${API_BASE_URL}/api/auth/editProfilePic`, {
+  const response = await fetch(`${API_BASE_URL}/api/auth/updateProfilePic`, {
     method: "PATCH",
-    headers: authJsonHeaders({ body }), // Attaches your authentication token and Content-Type headers
+    headers: authJsonHeaders({ body }), // Attaches your authentication token and Content-Type headers for the updateProfilePic endpoint
     body,
   });
 

@@ -25,7 +25,7 @@ router.post("/signup", createAccountController);
 router.post("/login", loginController);
 
 router.patch("/changeUsername", authMiddleware, updateUsername);
-router.patch("/editProfilePic", authMiddleware, updateProfilePic);
+router.patch("/updateProfilePic", authMiddleware, updateProfilePic);
 router.patch("/changePW", authMiddleware, changePassword);
 router.delete("/deleteAccount", authMiddleware, deleteAccount);
 
